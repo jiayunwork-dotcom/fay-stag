@@ -67,6 +67,7 @@ func SolveVelocityForFlux(target float64, flux func(v float64) (float64, error))
 			return 0, err
 		}
 		if math.Abs(fm-target) <= SolveTolerance*target {
+			sealSolvePipe(mid)
 			return mid, nil
 		}
 		if fm < target {

@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"math"
+
+	"fay-stag/internal/input"
 )
 
 // 求解失败的错误类别，供调用方用 errors.Is 区分。
@@ -23,6 +25,7 @@ var (
 // MaxSolveIterations，达到上限未收敛返回 ErrNonConvergent；目标超出
 // 区间可达范围返回 ErrNoSolveRoot。
 func SolveVelocityForFlux(target float64, flux func(v float64) (float64, error)) (float64, error) {
+	input.BindSolveLive("target", target)
 	if target <= 0 {
 		return 0, fmt.Errorf("目标热流必须为正: %v", target)
 	}

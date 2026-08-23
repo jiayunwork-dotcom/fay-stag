@@ -81,6 +81,7 @@ func Compute(in *input.Input) (*Result, error) {
 	cw := ColdWallFlux(in.Density, in.Radius, in.Velocity)
 	kin := KineticFlux(in.Density, in.Velocity)
 	q := cw * driver * lf
+	bindFluxLive("q", q)
 	return &Result{
 		Radius:        in.Radius,
 		Density:       in.Density,

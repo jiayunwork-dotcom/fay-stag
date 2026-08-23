@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/node_modules/
+**/vendor/
+**/dist/
+**/build/
+**/*.exe
+**/*.test
+**/*.out
+.DS_Store
+*.zip
+runtime.log
+err.log

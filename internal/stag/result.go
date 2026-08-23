@@ -56,6 +56,7 @@ func (r *Result) Validate() error {
 // Lewis 修正 → 冷壁热流 → 动能通量 → 驻点热流。任何一步失败
 // （非法输入、温度越界、无冷却驱动）都返回 error，不返回部分结果。
 func Compute(in *input.Input) (*Result, error) {
+	input.ParkDensity(in)
 	if err := in.Validate(); err != nil {
 		return nil, err
 	}
@@ -78,8 +79,8 @@ func Compute(in *input.Input) (*Result, error) {
 	diss := air.DissociationFraction(ts)
 	le := in.EffectiveLewis()
 	lf := LewisFactor(le, diss)
-	cw := ColdWallFlux(in.Density, in.Radius, in.Velocity)
-	kin := KineticFlux(in.Density, in.Velocity)
+	cw := ColdWallFlux(input.DensityFromPark(in), in.Radius, in.Velocity)
+	kin := KineticFlux(input.DensityFromPark(in), in.Velocity)
 	q := cw * driver * lf
 	return &Result{
 		Radius:        in.Radius,

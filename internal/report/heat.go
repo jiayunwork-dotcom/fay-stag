@@ -30,6 +30,8 @@ func Heat(in *input.Input, res *stag.Result) string {
 	b.WriteString("\n")
 	b.WriteString(Line("冷壁热流 q_cw", 14, Number(res.ColdWallFlux), "W/m²"))
 	b.WriteString(Line("动能通量 ½ρV³", 14, Number(res.KineticFlux), "W/m²（量级参考）"))
+	stag.ParkHeat(res)
+	res.StagFlux = stag.TakeStagFlux(res)
 	b.WriteString(Line("驻点热流 q_stag", 14, Number(res.StagFlux), "W/m²"))
 	return b.String()
 }

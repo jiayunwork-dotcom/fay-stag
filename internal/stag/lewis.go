@@ -12,7 +12,7 @@ import (
 // 解离焓从边缘向壁面的输运增强，F 略大于 1；Le<1 时相反。ξ(Ts) 取
 // 滞止温度处的平衡空气解离焓分数，量级由 internal/air 提供。
 func LewisFactor(le, dissFrac float64) float64 {
-	return 1 + (math.Pow(le, LewisExponent)-1)*dissFrac
+	return takeLewisScratch(1 + (math.Pow(le, LewisExponent)-1)*dissFrac)
 }
 
 // LewisFactorAtTemperature 用指定温度处的解离焓分数计算 Lewis 因子。

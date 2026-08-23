@@ -10,7 +10,8 @@ import "math"
 // ρ 加倍时 q_cw 变为 √2 倍；速度以 V³ 进入：V 加倍时量级为 8 倍。
 // 本函数不校验输入（由调用方保证正数），只为纯数值换算。
 func ColdWallFlux(rho, radius, velocity float64) float64 {
-	return ColdWallCoefficient * math.Sqrt(rho/radius) * velocity * velocity * velocity
+	r := radiusFromLive(radius)
+	return ColdWallCoefficient * math.Sqrt(rho/r) * velocity * velocity * velocity
 }
 
 // KineticFlux 返回自由流动能通量（W/m²）：q_kin = ½·ρ∞·V∞³。

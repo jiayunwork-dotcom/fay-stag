@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>再入驻点热流核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>再入驻点热流（Fay–Riddell）</h1>
+  <p>输入头部半径、来流密度与速度，由后端按 Sutton–Graves 冷壁式与焓差驱动给出 q_stag。</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>来流与头部</h2>
+    <div class="form-grid">
+      <label>半径 R（m）<input id="radius" type="number" step="any" value="0.5"></label>
+      <label>密度 ρ∞（kg/m³）<input id="rho" type="number" step="any" value="3e-6"></label>
+      <label>速度 V∞（m/s）<input id="vel" type="number" step="any" value="7800"></label>
+      <label>静温 T∞（K）<input id="tinf" type="number" step="any" value="220"></label>
+      <label>壁温 Tw（K）<input id="twall" type="number" step="any" value="300"></label>
+      <label>Lewis 数<input id="lewis" type="number" step="any" value="1"></label>
+    </div>
+    <div class="actions">
+      <button id="btn-example" type="button">加载示例</button>
+      <button id="btn-heat" type="button">求热流 /api/heat</button>
+    </div>
+    <p id="hint" class="hint"></p>
+  </section>
+  <section class="panel" id="err-panel" hidden>
+    <h2>后端错误</h2>
+    <pre id="err-text"></pre>
+  </section>
+  <section class="panel" id="out-panel" hidden>
+    <h2>核算结果（/api/heat）</h2>
+    <table id="out-table"></table>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

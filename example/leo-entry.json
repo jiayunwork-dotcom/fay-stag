@@ -1,0 +1,13 @@
+{
+  "name": "leo-entry",
+  "radius_m": 0.5,
+  "rho_inf": 3.0e-6,
+  "velocity_ms": 7800.0,
+  "t_inf_k": 220.0,
+  "t_wall_k": 300.0,
+  "lewis": 1.0,
+  "notes": [
+    "低地球轨道再入数量级：头部半径 0.5 m、80~90 km 高空来流密度 3e-6 kg/m³、再入速度 7.8 km/s",
+    "q_stag 应为正，量级约 2e5 W/m²（几百 kW/m²）"
+  ]
+}

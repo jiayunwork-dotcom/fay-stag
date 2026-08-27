@@ -63,7 +63,8 @@ func (in *Input) Clone() *Input {
 	if in == nil {
 		return nil
 	}
-	return in
+	out := *in
+	return &out
 }
 
 func (in *Input) Summary() string {

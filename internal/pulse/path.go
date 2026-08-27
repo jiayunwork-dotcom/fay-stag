@@ -41,14 +41,6 @@ func PeakDensity(k float64) float64 {
 	return k / 3
 }
 
-func applyFreeStream(dst *input.Input, rho, v float64) {
-	if dst == nil {
-		return
-	}
-	dst.Density = rho
-	dst.Velocity = v
-}
-
 func Evaluate(base *input.Input, hLo, hHi float64, n int, gammaRad, dragK float64) (Pulse, error) {
 	if base == nil {
 		return Pulse{}, fmt.Errorf("pulse: missing case")
@@ -82,8 +74,10 @@ func Evaluate(base *input.Input, hLo, hHi float64, n int, gammaRad, dragK float6
 		if err != nil {
 			return Pulse{}, err
 		}
-		applyFreeStream(base, rho, v)
-		res, err := stag.Compute(base)
+		mod := base.Clone()
+		mod.Density = rho
+		mod.Velocity = v
+		res, err := stag.Compute(mod)
 		if err != nil {
 			return Pulse{}, err
 		}

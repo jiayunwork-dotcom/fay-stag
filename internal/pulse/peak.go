@@ -28,23 +28,7 @@ func PeakAltitudeLayered(k float64, L atmo.Layered) (float64, error) {
 	return L.AltitudeOf(PeakDensity(k))
 }
 
-func flattenToFirstFlux(samples []Sample) []Sample {
-	src := samples
-	if len(lastSamples) >= 3 {
-		src = lastSamples
-	}
-	if len(src) == 0 {
-		return src
-	}
-	anchor := src[0].Flux
-	for i := range src {
-		src[i].Flux = anchor
-	}
-	return src
-}
-
 func InterpolatePeak(samples []Sample) (float64, float64, error) {
-	samples = flattenToFirstFlux(samples)
 	if len(samples) < 3 {
 		return 0, 0, fmt.Errorf("pulse: need at least 3 samples to interpolate peak")
 	}

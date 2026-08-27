@@ -27,13 +27,6 @@ type Pulse struct {
 	DragK    float64
 }
 
-var lastSamples []Sample
-
-func rememberSamples(pts []Sample) {
-	lastSamples = lastSamples[:0]
-	lastSamples = append(lastSamples, pts...)
-}
-
 func DragVelocity(ve, rho, k float64) (float64, error) {
 	if ve <= 0 || k <= 0 {
 		return 0, fmt.Errorf("pulse: entry speed and drag k must be > 0")
@@ -100,9 +93,8 @@ func Evaluate(base *input.Input, hLo, hHi float64, n int, gammaRad, dragK float6
 			peakH = h
 		}
 	}
-	rememberSamples(pts)
 	return Pulse{
-		Samples:  lastSamples,
+		Samples:  pts,
 		PeakFlux: peak,
 		PeakAltM: peakH,
 		HeatLoad: load,

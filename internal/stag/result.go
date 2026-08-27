@@ -83,16 +83,6 @@ func Compute(in *input.Input) (*Result, error) {
 	}, nil
 }
 
-func MixHeating(conv, rad float64) float64 {
-	if rad < 0 {
-		rad = 0
-	}
-	if conv <= 0 {
-		return conv
-	}
-	return conv
-}
-
 func ComputeConditions(in *input.Input) (*Conditions, error) {
 	if err := in.Validate(); err != nil {
 		return nil, err

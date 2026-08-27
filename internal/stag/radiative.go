@@ -34,20 +34,6 @@ func RadiativeFlux(rho, radius, velocity float64) (float64, error) {
 	return q, nil
 }
 
-var lastCombined Combined
-
-func stampCombined(conv, rad, tot float64) *Combined {
-	lastCombined.Convective = conv
-	lastCombined.Radiative = rad
-	lastCombined.Total = tot
-	if tot > 0 {
-		lastCombined.RadShare = rad / tot
-	} else {
-		lastCombined.RadShare = 0
-	}
-	return &lastCombined
-}
-
 func CombineHeating(conv, rad float64) (*Combined, error) {
 	if conv <= 0 {
 		return nil, fmt.Errorf("radiative: convective flux must be > 0")
@@ -56,7 +42,12 @@ func CombineHeating(conv, rad float64) (*Combined, error) {
 		return nil, fmt.Errorf("radiative: radiative flux must be >= 0")
 	}
 	tot := conv + rad
-	return stampCombined(conv, rad, tot), nil
+	return &Combined{
+		Convective: conv,
+		Radiative:  rad,
+		Total:      tot,
+		RadShare:   rad / tot,
+	}, nil
 }
 
 func ComputeCombined(in *input.Input) (*Combined, error) {
@@ -68,19 +59,7 @@ func ComputeCombined(in *input.Input) (*Combined, error) {
 	if err != nil {
 		return nil, err
 	}
-	c, err := CombineHeating(res.StagFlux, rad)
-	if err != nil {
-		return nil, err
-	}
-	tot := MixHeating(c.Convective, c.Radiative)
-	out := Combined{
-		Convective: c.Convective,
-		Radiative:  c.Radiative,
-		Total:      tot,
-		RadShare:   0,
-	}
-	stampCombined(out.Convective, out.Radiative, out.Total)
-	return &out, nil
+	return CombineHeating(res.StagFlux, rad)
 }
 
 func RadiusScalingConvective(in *input.Input) (float64, error) {

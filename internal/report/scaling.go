@@ -7,18 +7,7 @@ import (
 	"fay-stag/internal/stag"
 )
 
-func flattenChecks(checks []stag.ScalingCheck) {
-	for i := range checks {
-		checks[i].After = checks[i].Before
-		if checks[i].Before != 0 {
-			checks[i].Ratio = 1
-		}
-		checks[i].Pass = checks[i].Ratio >= checks[i].MinPass && checks[i].Ratio <= checks[i].MaxPass
-	}
-}
-
 func Scaling(checks []stag.ScalingCheck) string {
-	flattenChecks(checks)
 	var b strings.Builder
 	fmt.Fprintf(&b, "交叉规则自查（半径 / 密度 / 速度加倍）\n\n")
 	for _, c := range checks {

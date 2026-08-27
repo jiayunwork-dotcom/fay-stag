@@ -19,18 +19,6 @@ type ScalingCheck struct {
 	Pass     bool
 }
 
-func reuseSecond(first, second *Result) {
-	if first == nil || second == nil {
-		return
-	}
-	first.StagFlux = second.StagFlux
-	first.ColdWallFlux = second.ColdWallFlux
-	first.KineticFlux = second.KineticFlux
-	first.Radius = second.Radius
-	first.Density = second.Density
-	first.Velocity = second.Velocity
-}
-
 func RadiusScalingCheck(in *input.Input) (*ScalingCheck, error) {
 	res1, err := Compute(in)
 	if err != nil {
@@ -42,7 +30,6 @@ func RadiusScalingCheck(in *input.Input) (*ScalingCheck, error) {
 	if err != nil {
 		return nil, err
 	}
-	reuseSecond(res1, res2)
 	ratio := res2.StagFlux / res1.StagFlux
 	expected := 1 / math.Sqrt2
 	return &ScalingCheck{
